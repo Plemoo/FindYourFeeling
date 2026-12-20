@@ -23,6 +23,7 @@ describe('app configuration variants', () => {
       }
 
       expect(configureApp({ config: baseConfig })).toBe(baseConfig);
+      expect(baseConfig.android.package).toBe('com.plemo.FindYourFeeling');
     }
   );
 
@@ -32,14 +33,14 @@ describe('app configuration variants', () => {
       'Dev',
       'myapp-development',
       'com.plemo.FindYourFeeling.development',
-      'com.plemo.FindeDeinGefuehl.development',
+      'com.plemo.FindYourFeeling.development',
     ],
     [
       'preview',
       'Preview',
       'myapp-preview',
       'com.plemo.FindYourFeeling.preview',
-      'com.plemo.FindeDeinGefuehl.preview',
+      'com.plemo.FindYourFeeling.preview',
     ],
   ])(
     'applies the %s identity suffix without changing shared configuration',

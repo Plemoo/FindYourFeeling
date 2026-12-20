@@ -1,6 +1,8 @@
 name: Android production build
 
 on:
+  # Manual runs build the signed bundle without sending it to Play.
+  workflow_dispatch: {}
   push:
     tags:
       - 'v*'
@@ -15,6 +17,7 @@ jobs:
       profile: production
 
   submit_android:
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
     name: Submit Android to Google Play internal testing
     needs: [build_android]
     type: submit
